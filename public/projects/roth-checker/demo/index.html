@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roth advice checker demo · Joseph Ryan Barry</title>
+<meta name="description" content="Try the Roth advice checker on four saved examples."><link rel="icon" type="image/png" href="/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="checker.css"></head><body>
+<header class="band top"><div class="wrap"><p class="brand"><a href="/projects/roth-checker/" style="color:inherit;text-decoration:none">← Roth advice checker</a></p><ol id="steps"><li>Paste</li><li>Confirm</li><li>Results</li></ol></div></header>
+<main>
+<section class="band" id="s-paste"><div class="wrap">
+  <h1>Is that Roth conversion advice right?</h1>
+  <p>Pick an example, then find and check its figures. Claude read these four in advance. The tax engine checks them live in your browser.</p>
+  <div class="samples"><p><b>Try an example</b></p><div id="samples" class="chips"></div></div>
+  <form id="pasteform" class="pair">
+    <div><label for="advice">The recommendation</label><textarea id="advice" rows="13" maxlength="12000"></textarea></div>
+    <div><label for="client">What the client told them, if you have it</label><textarea id="client" rows="13" maxlength="6000"></textarea></div>
+    <div class="row acts full"><button class="main" id="read">Find the figures</button><button type="button" id="clear" hidden>Clear</button><button type="button" id="stop" hidden>Stop</button></div>
+  </form>
+  <p id="pastemsg" aria-live="polite"></p><p class="quiet">This demo runs the saved examples only. All clients are made up. It checks 2026 federal tax and the Medicare premium effect of one conversion.</p>
+</div></section>
+<section class="band" id="s-confirm" hidden><div class="wrap">
+  <h1>Confirm the household</h1>
+  <p>Filled-in answers come with the words they came from. Blanks were not stated, so the tool will not guess them.</p>
+  <div id="dropped"></div>
+  <form id="facts"></form>
+  <div class="row acts"><button type="button" id="zeros">Set blank dollar amounts to $0</button></div>
+  <h2>Figures to check</h2><p class="quiet">Fix any that Claude read as the wrong thing.</p><div id="claims"></div>
+  <div class="row acts"><button class="main" id="run" type="button">Check the figures</button><button type="button" data-go="paste">Back</button></div>
+</div></section>
+<section id="s-results" hidden>
+  <div class="band"><div class="wrap"><h1 id="head"></h1><p id="sub"></p><div id="tally"></div><div id="rows"></div></div></div>
+  <div class="band tint"><div class="wrap two flush"><div><h2>Why the tax goes up</h2><div id="why"></div></div><div><h2>Not checked</h2><ul id="un"></ul></div></div></div>
+  <div class="band" hidden><div class="wrap"><h2>In plain words</h2><div id="ai"><button type="button" id="explain">Ask Claude to explain it</button></div></div></div>
+  <div class="band tint"><div class="wrap"><h2>One-page proof</h2><div class="row acts"><button class="main" type="button" id="save">Save the proof</button><button type="button" id="copyproof">Copy as text</button><button type="button" data-go="confirm">Change the facts</button><button type="button" data-go="paste">Check another</button></div><p id="savemsg" aria-live="polite"></p><div class="scroll"><div id="proof"></div></div></div></div>
+</section>
+<section class="band" id="trust"><div class="wrap"><h2>How this was tested</h2><div id="tests"></div>
+  <details><summary>Every tax constant, its source and when it was checked</summary><div class="scroll"><table id="consts"></table></div></details></div></section>
+</main>
+<footer class="band top"><div class="wrap"><p>Educational demo. Not tax or investment advice. Tax year 2026.</p></div></footer>
+<script src="site.js"></script><script src="tax2026.js"></script><script src="engine.js"></script><script src="copilot.js"></script><script src="check.js"></script><script src="samples.js"></script><script src="checker-app.js"></script>
+</body></html>

@@ -24,6 +24,7 @@ export interface Project {
   shots: Shot[];
   databook?: Shot[];
   download?: { href: string; label: string };
+  demo?: { href: string; label: string };
   github?: string;
   note?: string;
   discrepancies?: Discrepancies;
@@ -317,5 +318,62 @@ export const projects: Project[] = [
         ],
       },
     ],
+  },
+  {
+    slug: 'roth-checker',
+    title: 'Roth conversion advice checker',
+    kicker: 'AI tool for wealth management · 2026',
+    story: {
+      lead: 'AI can give tax advice that sounds right and is still wrong.',
+      body: 'This tool takes a Roth conversion recommendation written by an AI, a planning tool or a person, reruns its numbers, and shows line by line which ones are off and why. I directed the project, and Claude, an AI model, wrote the code and ran the tests.',
+    },
+    card: 'Paste in Roth conversion advice and see which numbers are wrong. AI reads the advice, but a tax engine does the math. In one real AI answer, the tax cost was about $1,000 too low.',
+    verdictOnCard: false,
+    question:
+      'A Roth conversion moves retirement savings into an account that isn’t taxed later, in exchange for a tax bill now. That bill is easy to get wrong, because the added income can also shrink a deduction, make more Social Security taxable, or raise Medicare premiums two years later.',
+    verdict: 'The AI reads the advice. A tax engine, not the AI, calculates every number it’s checked against.',
+    stats: [
+      { value: '5,000', label: 'Random 2026 returns matched to the dollar against Tax-Calculator, an independent open-source tax model' },
+      { value: '52 of 52', label: 'Hand-worked cases matched, each worked separately by other AI agents' },
+      { value: '87 of 87', label: 'Figures read correctly from my own 20 sample recommendations' },
+      { value: '4', label: 'Possible results: match, mismatch, left out, can’t verify' },
+    ],
+    findings: [
+      {
+        head: 'A believable answer was wrong.',
+        body: 'Claude Haiku told a made-up couple, both 67, that converting $75,000 would add about $17,500 in federal tax. The engine gets $18,480. The error fits reducing the senior deduction for one spouse instead of both.',
+      },
+      {
+        head: 'One mistake can spread.',
+        body: 'That single error accounts for five of the eight wrong figures in the same answer. The checker ties them together, so a reviewer fixes one thing instead of five.',
+      },
+      {
+        head: 'My own engine was wrong first.',
+        body: 'Testing against the independent model exposed an error in how my engine handled the alternative minimum tax. The IRS form settled it, I had it fixed, and all 5,000 returns then matched.',
+      },
+      {
+        head: 'The first outside test wasn’t a clean pass.',
+        body: 'On advice written by someone else’s AI, the checker found the planted $3,800 mistake, but it also flagged one correct claim as wrong. That’s fixed. It still needs a second outside test.',
+      },
+    ],
+    steps: [
+      { title: 'Paste', detail: 'Claude pulls out the household’s facts and every claim, each with the exact words it came from.' },
+      { title: 'Confirm', detail: 'The user reviews the facts. Anything missing is asked for, never guessed.' },
+      { title: 'Calculate', detail: 'A 2026 federal tax engine runs the household with and without the conversion. It covers the senior deduction, Social Security, capital gains, investment income tax and Medicare surcharges.' },
+      { title: 'Compare', detail: 'Code, not AI, compares each claim with the engine. Forecasts and opinions come back as “can’t verify,” never as a pass.' },
+      { title: 'Prove it', detail: 'A one-page file lists the inputs, results, rules and sources, with a line for a reviewer to sign.' },
+    ],
+    builtHeading: 'How it works',
+    tools: ['Claude', 'JavaScript', 'Python', 'IRS sources', 'Tax-Calculator'],
+    cover: '/projects/roth-checker/results.png',
+    shots: [
+      { src: '/projects/roth-checker/results.png', caption: 'Results: a real Claude Haiku answer, with each wrong figure beside the engine’s' },
+      { src: '/projects/roth-checker/paste.png', caption: 'Paste: the recommendation and what the client said' },
+      { src: '/projects/roth-checker/confirm.png', caption: 'Confirm: each fact shown with the words it came from' },
+      { src: '/projects/roth-checker/proof.png', caption: 'The one-page proof' },
+    ],
+    demo: { href: '/projects/roth-checker/demo/index.html', label: 'Try the demo' },
+    download: { href: '/projects/roth-checker/Roth_Check_Proof.pdf', label: 'See a one-page proof (PDF)' },
+    note: 'Educational demo with made-up clients. Not tax or investment advice. It covers one conversion, 2026 federal tax and estimated 2028 Medicare surcharges. No CPA has reviewed it.',
   },
 ];
