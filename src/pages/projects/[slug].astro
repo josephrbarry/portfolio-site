@@ -25,20 +25,12 @@ const next = projects[(i + 1) % projects.length];
       <p class="mt-6 max-w-3xl text-lg leading-relaxed text-tint/90">{p.question}</p>
       <p class="mt-8 max-w-3xl border-l-4 border-gold pl-4 font-display text-xl font-medium sm:text-2xl">{p.verdict}</p>
       <div class="mt-10 flex flex-wrap gap-4">
-        {p.demo && (
-          <a
-            href={p.demo.href}
-            class="inline-flex items-center gap-2 bg-gold px-5 py-3 caps font-medium text-navy-deep hover:bg-white"
-          >
-            {p.demo.label} <span aria-hidden="true">→</span>
-          </a>
-        )}
         {p.download && (
           <a
             href={p.download.href}
             target="_blank"
             rel="noopener"
-            class={`inline-flex items-center gap-2 px-5 py-3 caps ${p.demo ? 'border border-tint/40 text-tint hover:border-white hover:text-white' : 'bg-gold font-medium text-navy-deep hover:bg-white'}`}
+            class="inline-flex items-center gap-2 bg-gold px-5 py-3 caps font-medium text-navy-deep hover:bg-white"
           >
             {p.download.label} <span aria-hidden="true">→</span>
           </a>

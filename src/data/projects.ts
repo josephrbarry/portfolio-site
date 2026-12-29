@@ -24,7 +24,6 @@ export interface Project {
   shots: Shot[];
   databook?: Shot[];
   download?: { href: string; label: string };
-  demo?: { href: string; label: string };
   github?: string;
   note?: string;
   discrepancies?: Discrepancies;
@@ -318,118 +317,5 @@ export const projects: Project[] = [
         ],
       },
     ],
-  },
-  {
-    slug: 'roth-checker',
-    title: 'Roth conversion advice checker',
-    kicker: 'AI tool for wealth management · 2026',
-    story: {
-      lead: 'AI can give tax advice that sounds right and is still wrong.',
-      body: 'This tool takes a Roth conversion recommendation written by an AI, a planning tool or a person, reruns its numbers, and shows line by line which ones are off and why. I directed the project, and Claude, an AI model, wrote the code and ran the tests.',
-    },
-    card: 'Paste in Roth conversion advice and see which numbers are wrong. AI reads the advice, but a tax engine does the math. In one real AI answer, the tax cost was about $1,000 too low.',
-    verdictOnCard: false,
-    question:
-      'A Roth conversion moves retirement savings into an account that isn’t taxed later, in exchange for a tax bill now. That bill is easy to get wrong, because the added income can also shrink a deduction, make more Social Security taxable, or raise Medicare premiums two years later.',
-    verdict: 'The AI reads the advice. A tax engine, not the AI, calculates every number it’s checked against.',
-    stats: [
-      { value: '5,000', label: 'Random 2026 returns matched to the dollar against Tax-Calculator, an independent open-source tax model' },
-      { value: '52 of 52', label: 'Hand-worked cases matched, each worked separately by other AI agents' },
-      { value: '87 of 87', label: 'Figures read correctly from the project’s own 20 sample recommendations' },
-      { value: '4', label: 'Possible results: match, mismatch, left out, can’t verify' },
-    ],
-    findings: [
-      {
-        head: 'A believable answer was wrong.',
-        body: 'Claude Haiku told a made-up couple, both 67, that converting $75,000 would add about $17,500 in federal tax. The engine gets $18,480. The error fits reducing the senior deduction for one spouse instead of both.',
-      },
-      {
-        head: 'One mistake can spread.',
-        body: 'That single error accounts for five of the eight wrong figures in the same answer. The checker ties them together, so a reviewer fixes one thing instead of five.',
-      },
-      {
-        head: 'My own engine was wrong first.',
-        body: 'Testing against the independent model exposed an error in how my engine handled the alternative minimum tax. The IRS form settled it, I had it fixed, and all 5,000 returns then matched.',
-      },
-      {
-        head: 'The first outside test wasn’t a clean pass.',
-        body: 'On advice written by someone else’s AI, the checker found the planted $3,800 mistake, but it also flagged one correct claim as wrong. That’s fixed. It still needs a second outside test.',
-      },
-    ],
-    steps: [
-      { title: 'Paste', detail: 'Claude pulls out the household’s facts and every claim, each with the exact words it came from.' },
-      { title: 'Confirm', detail: 'The user reviews the facts. Anything missing is asked for, never guessed.' },
-      { title: 'Calculate', detail: 'A 2026 federal tax engine runs the household with and without the conversion. It covers the senior deduction, Social Security, capital gains, investment income tax and Medicare surcharges.' },
-      { title: 'Compare', detail: 'Code, not AI, compares each claim with the engine. Forecasts and opinions come back as “can’t verify,” never as a pass.' },
-      { title: 'Prove it', detail: 'A one-page file lists the inputs, results, rules and sources, with a line for a reviewer to sign.' },
-    ],
-    builtHeading: 'How it works',
-    tools: ['Claude', 'JavaScript', 'Python', 'IRS sources', 'Tax-Calculator'],
-    cover: '/projects/roth-checker/results.png',
-    shots: [
-      { src: '/projects/roth-checker/results.png', caption: 'Results: a real Claude Haiku answer, with each wrong figure beside the engine’s' },
-      { src: '/projects/roth-checker/paste.png', caption: 'Paste: the recommendation and what the client said' },
-      { src: '/projects/roth-checker/confirm.png', caption: 'Confirm: each fact shown with the words it came from' },
-      { src: '/projects/roth-checker/proof.png', caption: 'The one-page proof' },
-    ],
-    demo: { href: '/projects/roth-checker/demo/index.html', label: 'Try the demo' },
-    download: { href: '/projects/roth-checker/Roth_Check_Proof.pdf', label: 'See a one-page proof (PDF)' },
-    note: 'Educational demo with made-up clients. Not tax or investment advice. It covers one conversion, 2026 federal tax and estimated 2028 Medicare surcharges.',
-  },
-  {
-    slug: 'advisor-copilot',
-    title: 'Advisor copilot',
-    kicker: 'AI retirement planning tool · 2026',
-    story: {
-      lead: 'A client asks, “Can we retire at 63 instead of 65?” The answer touches taxes, Social Security, Medicare and decades of spending.',
-      body: 'This tool lets an advisor ask that question in plain English and see the scenario next to the client’s current plan. I directed the project, and Claude, an AI model, wrote the code and ran the tests. Its tax engine also powers my Roth conversion advice checker.',
-    },
-    card: 'Ask a what-if question about a couple’s retirement and compare it with their current plan, year by year. AI reads the question and explains the result, but a tax engine calculates every number.',
-    verdictOnCard: false,
-    question:
-      'The demo has three fictional San Antonio couples: the Morenos, who want to retire early, the Hills, who live partly on a military pension, and the Whitakers, who are selling their company for $6 million.',
-    verdict: 'The AI can’t put its own numbers in an answer. It marks where each figure goes, and code fills it in from the engine.',
-    stats: [
-      { value: '3', label: 'Fictional San Antonio couples, each with a different planning problem' },
-      { value: '5,000', label: 'Random 2026 returns matched to the dollar against Tax-Calculator, an independent open-source tax model' },
-      { value: '50 of 50', label: 'Test questions the AI turned into the right settings, or correctly declined or asked about' },
-      { value: '500', label: 'Simulated markets run against both plans' },
-    ],
-    findings: [
-      {
-        head: 'The Morenos can retire at 63, at a cost.',
-        body: 'Their money lasts through the full plan and in 98% of simulated markets. But they end with $4.32 million after tax instead of $5.93 million, about $1.61 million less.',
-      },
-      {
-        head: 'Waiting for Social Security helps less than you might expect.',
-        body: 'If David Moreno claims at 70 instead of 67, the couple ends with $47,901 more after tax, and pays $44,160 more in lifetime tax. That assumes he lives to 88.',
-      },
-      {
-        head: 'Losing a spouse can raise the tax bill.',
-        body: 'If David dies at 75, lifetime federal tax rises by $78,140, because Elena files as single, with narrower brackets. The money still lasts.',
-      },
-      {
-        head: 'The projections are estimates.',
-        body: 'The 2026 tax math was tested against an independent model. The long-range results also depend on assumptions about returns, spending, lifespan and future tax law, and I haven’t compared a full plan with commercial planning software.',
-      },
-    ],
-    steps: [
-      { title: 'Ask', detail: 'The advisor types a what-if question in plain English.' },
-      { title: 'Confirm', detail: 'Claude turns it into settings and shows them first. If the question is vague, it asks. If the tool can’t model it, it says so.' },
-      { title: 'Calculate', detail: 'The engine runs every year of both plans: federal tax, Social Security, Medicare surcharges, required withdrawals, Roth conversions and the years after a spouse dies.' },
-      { title: 'Explain', detail: 'Claude writes the explanation and a draft client email. Code fills in every figure and rejects an answer that breaks the rules.' },
-      { title: 'Trace', detail: 'Select any figure to see the yearly numbers behind it.' },
-    ],
-    builtHeading: 'How it works',
-    tools: ['Claude', 'JavaScript', 'Python', 'IRS sources', 'Tax-Calculator'],
-    cover: '/projects/advisor-copilot/plan.png',
-    shots: [
-      { src: '/projects/advisor-copilot/plan.png', caption: 'The Morenos: retiring at 63 against their current plan' },
-      { src: '/projects/advisor-copilot/answer.png', caption: 'An answer: Claude’s explanation and draft email, with every figure from the engine' },
-      { src: '/projects/advisor-copilot/settings.png', caption: 'Settings: change any part of the scenario, or search for the best tax plan' },
-      { src: '/projects/advisor-copilot/markets.png', caption: 'Market test and the year-by-year ledger' },
-    ],
-    demo: { href: '/projects/advisor-copilot/demo/index.html', label: 'Try the demo' },
-    note: 'Educational demo with fictional clients. Not tax or investment advice. Figures are in today’s dollars and assume 3.5% growth a year after inflation.',
   },
 ];
