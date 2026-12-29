@@ -884,7 +884,6 @@ window.CHECK_RESULTS = {
   "A separate AI reviewer tried to break the checker twice and reported 29 problems, including wrong claims that passed. Each fix has a regression test.",
   "The reading test used Claude Sonnet, in batches outside this page, against an answer key written by the builder. Some answers were added to the key after review: sentences that could fairly be read two ways, and true statements the tool learned to check later. The live page may use a different Claude model.",
   "Medicare surcharges, required withdrawals, survivor years and after-tax IRA money are not covered by Tax-Calculator. They rest on the hand-worked cases.",
-  "An outside test advice was run once with the code frozen. The checker found its one real error, $3,800, but raised one false alarm and listed the error three times. Both are fixed, and a new outside test is still needed.",
-  "This has not been reviewed by a CPA."
+  "An outside test advice was run once with the code frozen. The checker found its one real error, $3,800, but raised one false alarm and listed the error three times. Both are fixed, and a new outside test is still needed."
  ]
 };

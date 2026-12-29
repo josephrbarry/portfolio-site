@@ -374,6 +374,6 @@ export const projects: Project[] = [
     ],
     demo: { href: '/projects/roth-checker/demo/index.html', label: 'Try the demo' },
     download: { href: '/projects/roth-checker/Roth_Check_Proof.pdf', label: 'See a one-page proof (PDF)' },
-    note: 'Educational demo with made-up clients. Not tax or investment advice. It covers one conversion, 2026 federal tax and estimated 2028 Medicare surcharges. No CPA has reviewed it.',
+    note: 'Educational demo with made-up clients. Not tax or investment advice. It covers one conversion, 2026 federal tax and estimated 2028 Medicare surcharges.',
   },
 ];
