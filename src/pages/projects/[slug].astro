@@ -11,7 +11,7 @@ const i = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(i + 1) % projects.length];
 ---
 
-<Base title={p.title} description={p.card}>
+<Base title={p.title} description={p.card} image={`/og/${p.slug}.png`}>
   <section class="bg-navy-deep text-white">
     <div class="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8">
       <a href="/#work" class="caps text-tint/70 hover:text-white">← All work</a>
@@ -71,14 +71,19 @@ const next = projects[(i + 1) % projects.length];
             <thead>
               <tr class="border-b-2 border-navy">
                 <th class="py-2 pr-3 text-left caps font-medium text-mute">{p.trueup.unit}</th>
-                <th class="px-3 py-2 text-right caps font-medium text-mute">My estimate</th>
+                <th class="px-3 py-2 text-right caps font-medium text-mute">Before closing</th>
                 <th class="px-3 py-2 text-right caps font-medium text-mute">At closing</th>
                 <th class="px-3 py-2 text-right caps font-medium text-mute">Variance</th>
                 <th class="py-2 pl-3 text-right caps font-medium text-mute">Variance %</th>
               </tr>
             </thead>
             <tbody>
-              {p.trueup.rows.map((r) => (
+              {p.trueup.groups.map((g) => (
+              <>
+              <tr class="border-b border-navy/10 bg-tint/40">
+                <th colspan="5" scope="colgroup" class="px-3 py-2 text-left font-semibold text-navy">{g.name}</th>
+              </tr>
+              {g.rows.map((r) => (
                 <tr class="border-b border-navy/10">
                   <td class={`py-3 pr-3 ${r.flag ? 'border-l-2 border-gold pl-3' : ''} text-ink`}>{r.metric}</td>
                   <td class="px-3 py-3 text-right font-mono tabular-nums">{r.estimate}</td>
@@ -87,10 +92,14 @@ const next = projects[(i + 1) % projects.length];
                   <td class="py-3 pl-3 text-right font-mono tabular-nums">{r.pct}</td>
                 </tr>
               ))}
+              </>
+              ))}
             </tbody>
           </table>
         </div>
-        <p class="mt-4 max-w-4xl text-sm leading-relaxed text-mute">{p.trueup.note}</p>
+        <ul class="mt-5 flex max-w-4xl flex-col gap-2 text-sm leading-relaxed text-ink/85">
+          {p.trueup.notes.map((n) => <li>{n}</li>)}
+        </ul>
       </div>
     </section>
   )}
@@ -217,9 +226,9 @@ const next = projects[(i + 1) % projects.length];
           <div class="relative inline-flex rounded-full border border-navy/20 p-1" role="tablist" aria-label="The work">
             <span data-work-pill aria-hidden="true" class="work-pill absolute rounded-full bg-navy"></span>
             <button type="button" role="tab" aria-selected="true" data-work-tab="dashboard"
-              class="work-tab relative z-10 whitespace-nowrap rounded-full px-3 py-1.5 caps sm:px-4">Dashboard · {p.shots.length} pages</button>
+              class="work-tab relative z-10 whitespace-nowrap rounded-full px-2 py-1.5 caps sm:px-4">Dashboard · {p.shots.length} pages</button>
             <button type="button" role="tab" aria-selected="false" data-work-tab="databook"
-              class="work-tab relative z-10 whitespace-nowrap rounded-full px-3 py-1.5 caps sm:px-4">Databook · 23 tabs</button>
+              class="work-tab relative z-10 whitespace-nowrap rounded-full px-2 py-1.5 caps sm:px-4">Databook · {p.databook.length} of 23</button>
           </div>
         )}
       </div>

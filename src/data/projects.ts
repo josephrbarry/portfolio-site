@@ -34,8 +34,8 @@ export interface TrueUp {
   headline: string;
   sub: string;
   unit: string;
-  rows: { metric: string; estimate: string; actual: string; variance: string; pct: string; flag?: boolean }[];
-  note: string;
+  groups: { name: string; rows: { metric: string; estimate: string; actual: string; variance: string; pct: string; flag?: boolean }[] }[];
+  notes: string[];
 }
 
 export interface Discrepancies {
@@ -58,13 +58,13 @@ export const projects: Project[] = [
     kicker: 'Buy-side M&A analysis · 2026',
     story: {
       lead: 'This project came from an idea: how could I use AI not just to build an analysis, but to predict what a closing statement would look like in the world of mergers and acquisitions?',
-      body: 'I tested it on Paramount Skydance’s acquisition of Warner Bros. Discovery. Claude, an AI model, was my analyst and developer. I set the rules and made the judgment calls. Using only public SEC filings, my AI tool wrote Python to pull 15 filings and their XBRL data from EDGAR. It then built an Alteryx workflow, which I ran in Alteryx Designer, to standardize 436 line items for both companies and reconcile them in 60 checks. From that data it generated an Excel databook of 23 tabs and a nine-page Power BI dashboard. I decided what the model should assume, such as the closing date and the debt basis, and had four independent AI audits check the numbers. When the deal closed on October 6, 2026, I had it build a second Alteryx workflow that tied my estimates to 7 closing filings across 195 more checks, and 9 of my 10 key estimates came within 5%.',
+      body: 'I tested it on Paramount Skydance’s acquisition of Warner Bros. Discovery. Claude, an AI model, was my analyst and developer. I set the rules and made the judgment calls. Using only public SEC filings, my AI tool wrote Python to pull 15 SEC sources, including both companies’ XBRL data, from EDGAR. It then built an Alteryx workflow, which I ran in Alteryx Designer, to standardize 436 financial values for both companies and reconcile them in 60 checks. From that data it generated an Excel databook and a Power BI dashboard. I decided what the model should assume, such as the closing date. When the deal closed on October 6, 2026, I had it build a second Alteryx workflow that tied the pre-closing figures to 7 closing documents across 195 more checks, which brought the databook to 23 tabs and the dashboard to nine pages. Separate AI audits checked the numbers before and after closing, and the last round led to the restatement shown below. The red flags held. My closing date didn’t: the deal closed eight months before I assumed, and Paramount raised $4.9bn more new debt than I modelled.',
     },
-    card: 'Paramount paid $31.00 a share, 147% above WBD’s unaffected price. Before the deal closed, I estimated it from the buyer’s side: price, earnings quality, leverage, goodwill and the cable networks. 9 of my 10 key estimates came within 5% of the closing filings.',
+    card: 'Paramount agreed to pay $31.00 a share, 147% above WBD’s unaffected price. Before the deal closed, I analyzed it from the buyer’s side: price, earnings quality, leverage, goodwill and the cable networks. Then I checked it against the closing filings, including what I got wrong.',
     verdictOnCard: false,
     question:
-      'This is my buy-side analysis of Paramount Skydance’s $110 billion acquisition of Warner Bros. Discovery. Before the deal closed, I built a full estimate of how it would finalize, working only from 15 SEC filings: what Paramount was really paying, what it was buying, how much debt it would carry, and how the purchase price would land on its balance sheet.',
-    verdict: 'This is my complete report: every key estimate from my model, built from SEC filings before the deal closed, set against Paramount’s closing filings.',
+      'This is my buy-side analysis of Paramount Skydance’s $110 billion acquisition of Warner Bros. Discovery. Before the deal closed, I built a full estimate of how it would finalize, working only from 15 SEC sources: what Paramount was really paying, what it was buying, how much debt it would carry, and, using Paramount’s own July allocation, how the purchase price would land on its balance sheet.',
+    verdict: 'This is my complete report: the figures from before the deal closed, each marked as my estimate or Paramount’s own, set against Paramount’s closing filings.',
     stats: [
       { value: '$113.9bn', label: 'Enterprise value at assumed closing' },
       { value: '6.4x', label: 'Net leverage before synergies (5.5x covenant)' },
@@ -74,43 +74,61 @@ export const projects: Project[] = [
     findings: [
       {
         head: 'Paramount overpaid.',
-        body: 'The premium, ticking fee and $2.8bn Netflix termination fee total $50.9bn, 113% of the $45bn the $6bn synergy target is worth at Paramount’s own 7.5x multiple. Breaking even needs $6.8bn of synergies a year. On closing terms it’s still 109%.',
+        body: 'The premium, ticking fee and $2.8bn Netflix termination fee total $50.9bn, 113% of the $45bn the $6bn synergy target is worth at Paramount’s own 7.5x multiple. Breaking even needs $6.8bn of synergies a year. On closing terms it’s still 109%. The multiple decides it: at the 13x Paramount paid for WBD, the ratio is 65%. I use 7.5x because it’s Paramount’s own figure for the combined deal.',
       },
       {
         head: 'Leverage depends on synergies that don’t exist yet.',
-        body: 'Pro forma net leverage is 6.4x before synergies against a 5.5x covenant, with all debt at face value. Only the full synergy case passes (4.4x; Paramount states 4.3x), because the credit agreement counts projected synergies before they’re achieved. At closing it’s 6.2x before synergies.',
+        body: 'Pro forma net leverage is 6.4x before synergies against a 5.5x covenant, with all debt at face value. It passes only because the credit agreement counts projected synergies before they’re achieved: 4.4x with the full target (Paramount states 4.3x), and about 36% of the target is enough to meet 5.5x. At closing it’s 6.2x before synergies.',
       },
       {
-        head: 'WBD’s earnings are softer than reported.',
-        body: 'A quality-of-earnings view that charges share-based pay and recurring restructuring puts WBD’s EBITDA at $7.5bn, not $8.8bn.',
+        head: 'WBD’s earnings are softer than management’s figure.',
+        body: 'A quality-of-earnings view that charges share-based pay and recurring restructuring puts WBD’s adjusted EBITDA at $7.5bn, not the $8.8bn management reports.',
       },
       {
         head: 'Goodwill carries the risk.',
-        body: 'An estimated purchase price allocation puts $58.1bn, 60% of the price, in goodwill. On a like-for-like basis that’s 53% vs. 26% in WBD’s own 2022 deal, twice the level, after WBD already wrote off $9.1bn in 2024. Paramount’s closing allocation still puts 57% in goodwill.',
+        body: 'Paramount’s own July allocation puts $58.1bn, 60% of the price, in goodwill. On a like-for-like basis that’s 53% vs. 26% in WBD’s own 2022 deal, twice the level, after WBD already wrote off $9.1bn in 2024. Paramount’s closing allocation still puts 57% in goodwill.',
       },
       {
-        head: 'Keep the cable networks unless a buyer pays above $17.3bn.',
-        body: 'That’s the break-even for a sale on 1-Jan-28, Paramount’s first realistic date (5.6x 2028E EBITDA). Below it, keeping them for cash flow is worth more, and a sale at market multiples would raise leverage, not reduce it.',
+        head: 'Keep the cable networks unless a buyer pays above $18.5bn.',
+        body: 'That’s the break-even for a sale on 1-Jan-27, the first year-start after the early closing (5.1x 2027E EBITDA, before tax). At the 4.5x WBD’s bankers used for listed network companies, keeping them is worth $2.2bn more in present value, and a sale would raise leverage before synergies, not reduce it. At the 6.0x trailing multiple from past network deals, selling wins by $8.4bn on the same basis. My pre-closing case, a sale on 1-Jan-28, broke even at $17.3bn.',
       },
     ],
     trueup: {
-      headline: 'I estimated the deal before it closed. The closing filings confirmed 9 of my 10 key figures within 5%.',
+      headline: 'The red flags held. My closing date didn’t.',
       sub: 'Model built from SEC filings to 6-Aug-26 · trued up to the closing 8-Ks of 6-Oct-26 · 195 automated checks, all passing',
       unit: '$ billions unless stated',
-      rows: [
-        { metric: 'Purchase price', estimate: '97.3', actual: '97.2', variance: '(0.1)', pct: '(0.1%)' },
-        { metric: 'Enterprise value', estimate: '113.9', actual: '112.2', variance: '(1.7)', pct: '(1.5%)' },
-        { metric: 'Price per WBD share ($)', estimate: '31.68', actual: '31.02', variance: '(0.66)', pct: '(2.1%)' },
-        { metric: 'Goodwill', estimate: '58.1', actual: '55.3', variance: '(2.8)', pct: '(4.9%)' },
-        { metric: 'Net leverage', estimate: '6.4x', actual: '6.2x', variance: '(0.2x)', pct: '(3.6%)' },
-        { metric: 'New acquisition debt', estimate: '52.0', actual: '56.9', variance: '4.9', pct: '9.5%', flag: true },
+      groups: [
+        {
+          name: 'My model',
+          rows: [
+            { metric: 'Ticking fee', estimate: '1.70', actual: '0.04', variance: '(1.66)', pct: '(97.5%)', flag: true },
+            { metric: 'Price per WBD share ($)', estimate: '31.68', actual: '31.02', variance: '(0.66)', pct: '(2.1%)' },
+            { metric: 'Enterprise value', estimate: '113.9', actual: '112.2', variance: '(1.7)', pct: '(1.5%)' },
+            { metric: 'New acquisition debt', estimate: '52.0', actual: '56.9', variance: '4.9', pct: '9.5%', flag: true },
+            { metric: 'Net debt', estimate: '81.8', actual: '78.8', variance: '(3.0)', pct: '(3.6%)' },
+            { metric: 'Net leverage', estimate: '6.4x', actual: '6.2x', variance: '(0.2x)', pct: '(3.6%)' },
+          ],
+        },
+        {
+          name: 'Paramount’s own July 2026 figures',
+          rows: [
+            { metric: 'Purchase price', estimate: '97.3', actual: '97.2', variance: '(0.1)', pct: '(0.1%)' },
+            { metric: 'Goodwill', estimate: '58.1', actual: '55.3', variance: '(2.8)', pct: '(4.9%)' },
+            { metric: 'Intangible assets', estimate: '38.4', actual: '40.1', variance: '1.7', pct: '4.5%' },
+          ],
+        },
       ],
-      note: 'New debt: Paramount raised $4.9bn more debt than my model’s funding need and kept the extra as cash. All three red flags still stand on closing terms.',
+      notes: [
+        'Closing date: I assumed 1-Jun-27, the end of the litigation postponement. The deal closed on 6-Oct-26. That one date explains the ticking fee, share price and enterprise value differences.',
+        'New debt: Paramount’s July filing already planned $56.9bn. I modelled only what the committed equity didn’t cover, and Paramount raised the full amount.',
+        'Restated 27-Oct-26, after closing: an audit moved Paramount’s debt to face value and removed a double count of share-based pay. My leverage estimate went from 6.3x to 6.4x and net debt from $80.5bn to $81.8bn, which made both misses larger.',
+        'All three red flags (price, leverage and goodwill) still stand on closing terms. Variance % is measured against the pre-closing figure.',
+      ],
     },
     steps: [
-      { title: 'Python + SEC EDGAR', detail: 'Pulled 22 SEC filings (15 before closing, 7 at closing) and their XBRL data.' },
-      { title: 'Alteryx', detail: 'Standardized 436 line items for both companies and reconciled them in 60 checks.' },
-      { title: 'Excel databook', detail: '23 tabs, 1,483 formulas, 61 checks, all passing: deal math, quality of earnings, net debt, purchase price allocation, leverage and the networks analysis, every number tagged to its filing.' },
+      { title: 'Python + SEC EDGAR', detail: 'Pulled 22 SEC sources (15 before closing, 7 at closing), including XBRL data.' },
+      { title: 'Alteryx', detail: 'Standardized 436 financial values for both companies and reconciled them in 60 checks.' },
+      { title: 'Excel databook', detail: '23 tabs, 1,332 formulas, 61 checks, all passing: deal math, quality of earnings, net debt, purchase price allocation, leverage and the networks analysis, every number tagged to its filing.' },
       { title: 'Power BI', detail: 'Nine-page story, executive summary first.' },
       { title: 'True-up at closing', detail: 'After the deal closed on 6-Oct-26, a second Alteryx workflow (195 checks, all passing) trued the model up to the closing filings and fed the Post_Close tab and four post-closing databook tabs. Results above.' },
     ],
@@ -119,15 +137,15 @@ export const projects: Project[] = [
     tools: ['Alteryx', 'Excel', 'Power BI', 'Python', 'SEC EDGAR'],
     cover: '/projects/paramount/page1.png',
     shots: [
-{ src: '/projects/paramount/page1.png', caption: 'Executive summary' },
+{ src: '/projects/paramount/page1.png', caption: 'Executive summary (pre-closing view)' },
       { src: '/projects/paramount/page2.png', caption: 'The deal: bidding history, bankers’ valuation ranges, equity value to enterprise value' },
       { src: '/projects/paramount/page3.png', caption: 'What Paramount is buying' },
       { src: '/projects/paramount/page4.png', caption: 'Where the money goes' },
       { src: '/projects/paramount/page5.png', caption: 'Can they afford it: sources and uses, leverage by case, covenant sensitivity' },
       { src: '/projects/paramount/page6.png', caption: 'Findings and basis of preparation' },
-      { src: '/projects/paramount/page7.png', caption: 'Sell the networks? Keep vs. sell by date, break-even price' },
-      { src: '/projects/paramount/page8.png', caption: 'After closing: pre-closing estimates vs the closing filings' },
-      { src: '/projects/paramount/page9.png', caption: 'Project overview: how it was built and how close the estimates came' },
+      { src: '/projects/paramount/page7.png', caption: 'Sell the networks? Keep vs. sell by date, with the break-even updated for the early closing' },
+      { src: '/projects/paramount/page8.png', caption: 'After closing: pre-closing figures vs the closing filings (top of the table; every row is in the databook’s Post_Close tab)' },
+      { src: '/projects/paramount/page9.png', caption: 'Project overview: how it was built and how far each figure moved at closing' },
     ],
     databook: [
       { src: '/projects/paramount/databook/databook_cover.png', caption: 'Cover: contents and tab groups' },
@@ -140,15 +158,16 @@ export const projects: Project[] = [
       { src: '/projects/paramount/databook/databook_post_close.png', caption: 'Post_Close: pre-closing estimates trued up to the closing filings (top of tab)' },
       { src: '/projects/paramount/databook/databook_checks.png', caption: 'Checks: 61 automated checks, all passing' },
     ],
+    download: { href: '/projects/paramount/Paramount_WBD_Databook.xlsx', label: 'Download the databook (Excel)' },
     note: 'Public SEC filings through 6 August 2026; closing filings through 13 October 2026. Synergies are Paramount’s stated $6bn target, a forecast that can’t be verified from public filings.',
   },
   {
     slug: 'hamilton',
     title: 'Hamilton’s 1790 debt assumption',
     kicker: 'Historical reconciliation and statistical analysis · 1790–1793',
-    card: 'Was the federal assumption of $21.5 million in state war debt fair? I rebuilt five Treasury ledgers from the original documents, footed every one, and found the published record didn’t add up.',
+    card: 'Was the federal assumption of $21.5 million in state war debt fair? I rebuilt five ledgers from primary sources, footed every one, and found the published record didn’t add up. My answer: yes, it’s defensible.',
     question:
-      'The Funding Act of 1790 let the new federal government absorb up to $21.5 million of the states’ Revolutionary War debt. If you had to defend that allocation to an auditor, could you?',
+      'The Funding Act of 1790 let the new federal government absorb up to $21.5 million of the states’ Revolutionary War debt. If you had to defend that allocation to an auditor, could you? My answer is yes. The method was rough: only six of thirteen states had filed returns. But 85% of the authorized sum was taken up, and the 1793 settlement found that the two biggest recipients, Massachusetts and South Carolina, were also the two states the Union owed most.',
     verdict: 'Before I could analyze the numbers, I had to establish what the numbers were. When I did, they told a different story than I expected.',
     stats: [
       { value: '$21.5M', label: 'Authorized by the Funding Act, 1790' },
@@ -162,7 +181,7 @@ export const projects: Project[] = [
         body: 'The version of the 1792 subscription table most people read today states a total its rows don’t add up to. Of four printings, only the original 1792 pamphlet is correct; the 1832 official reprint and Founders Online carry three cell errors, likely from the handwritten copy sent to Congress. Corrected, every column foots to the Treasury’s printed total to the penny.',
       },
       {
-        head: 'The quotas were set on a balance sheet that was one-third estimate and one-third blank.',
+        head: 'The quotas were set on a balance sheet with no return from seven of thirteen states.',
         body: 'Six states sent returns, Hamilton estimated three, and four had nothing on file but were assigned $3.1M anyway.',
       },
       {
@@ -175,10 +194,11 @@ export const projects: Project[] = [
       },
     ],
     built: [
-      'Five primary-source ledgers transcribed from the original documents and footed against the totals each one prints.',
+      'Five ledgers built from primary sources and footed against their stated totals.',
       'Line-level tie-out across four printings of the 1792 subscription table.',
       'Statistical tests (exact permutation, Spearman rank correlation) on relief vs. the 1793 settlement.',
       'Eight-schedule Power BI report laid out like an audit file, generated from code.',
+      'Claude, an AI model, assisted with transcription, scripting and review. Footing every table to its stated total is what makes the figures trustworthy.',
     ],
     tools: ['Python', 'Power BI', 'Statistics', 'Primary sources'],
     cover: '/projects/hamilton/A-summary.png',
@@ -198,7 +218,7 @@ export const projects: Project[] = [
     discrepancies: {
       title: 'What didn’t add up',
       intro:
-        'There was no dataset for this project. I transcribed every table from the original documents and footed it against the total the document prints before running any analysis. Most tables tied. One didn’t, and tracing why turned into half the project.',
+        'There was no dataset for this project. I built each table from published copies of the original documents, with help from Claude, an AI model, and footed it against its stated total before running any analysis. The Act’s quotas and the census counts were first read from a secondary copy, then checked against the official publications. Most tables tied. One didn’t, and tracing why turned into half the project.',
       table: {
         caption:
           'Enclosure D, Statement of Subscriptions, Treasury Department, 25 January 1792. Each row has to satisfy quota − subscribed = unsubscribed. Three cells don’t.',
@@ -249,8 +269,8 @@ export const projects: Project[] = [
             links: [{ label: 'Founders Online', href: 'https://founders.archives.gov/documents/Hamilton/01-06-02-0076-0002-0006' }],
           },
           {
-            cite: 'U.S. Congress, An Act making provision for the Debt of the United States (Funding Act), 4 August 1790, 1 Stat. 138, section 14.',
-            use: 'Each state’s quota, $21.5 million in total.',
+            cite: 'U.S. Congress, An Act making provision for the Debt of the United States (Funding Act), 4 August 1790, 1 Stat. 138, section 13.',
+            use: 'Each state’s quota, $21.5 million in total. All thirteen checked against the Statutes at Large.',
             links: [{ label: 'Statutes at Large (GovInfo)', href: 'https://www.govinfo.gov/content/pkg/STATUTE-1/pdf/STATUTE-1-Pg138.pdf' }],
           },
           {
