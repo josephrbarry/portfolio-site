@@ -14,9 +14,14 @@ const next = projects[(i + 1) % projects.length];
 <Base title={p.title} description={p.card}>
   <section class="bg-navy-deep text-white">
     <div class="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8">
-      <a href="/#work" class="font-mono text-sm text-tint/70 hover:text-white">← All work</a>
-      <p class="mt-8 font-mono text-sm text-gold">{p.kicker}</p>
+      <a href="/#work" class="caps text-tint/70 hover:text-white">← All work</a>
+      <p class="mt-8 caps text-gold">{p.kicker}</p>
       <h1 class="mt-3 max-w-4xl font-display text-4xl font-semibold leading-tight sm:text-6xl">{p.title}</h1>
+      {p.story && (
+        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-tint/90">
+          <strong class="font-semibold text-white">{p.story.lead}</strong> {p.story.body}
+        </p>
+      )}
       <p class="mt-6 max-w-3xl text-lg leading-relaxed text-tint/90">{p.question}</p>
       <p class="mt-8 max-w-3xl border-l-4 border-gold pl-4 font-display text-xl font-medium sm:text-2xl">{p.verdict}</p>
       <div class="mt-10 flex flex-wrap gap-4">
@@ -25,7 +30,7 @@ const next = projects[(i + 1) % projects.length];
             href={p.download.href}
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center gap-2 bg-gold px-5 py-3 font-mono text-sm font-medium text-navy-deep hover:bg-white"
+            class="inline-flex items-center gap-2 bg-gold px-5 py-3 caps font-medium text-navy-deep hover:bg-white"
           >
             {p.download.label} <span aria-hidden="true">→</span>
           </a>
@@ -35,7 +40,7 @@ const next = projects[(i + 1) % projects.length];
             href={p.github}
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center gap-2 border border-tint/40 px-5 py-3 font-mono text-sm text-tint hover:border-white hover:text-white"
+            class="inline-flex items-center gap-2 border border-tint/40 px-5 py-3 caps text-tint hover:border-white hover:text-white"
           >
             View on GitHub <span aria-hidden="true">↗</span>
           </a>
@@ -58,18 +63,18 @@ const next = projects[(i + 1) % projects.length];
   {p.trueup && (
     <section class="mx-auto max-w-6xl px-5 pb-14 sm:px-8">
       <div class="rounded-lg border border-navy/10 bg-white p-6 sm:p-8">
-        <p class="font-mono text-sm text-accent">Estimate vs. closing</p>
+        <p class="caps text-accent">Estimate vs. closing</p>
         <p class="mt-3 max-w-4xl font-display text-2xl font-semibold leading-snug text-navy sm:text-3xl">{p.trueup.headline}</p>
         <p class="mt-3 text-sm text-mute">{p.trueup.sub}</p>
         <div class="mt-8 overflow-x-auto">
           <table class="w-full min-w-[34rem] text-sm">
             <thead>
               <tr class="border-b-2 border-navy">
-                <th class="py-2 pr-3 text-left font-mono text-xs font-medium text-mute">{p.trueup.unit}</th>
-                <th class="px-3 py-2 text-right font-mono text-xs font-medium text-mute">My estimate</th>
-                <th class="px-3 py-2 text-right font-mono text-xs font-medium text-mute">At closing</th>
-                <th class="px-3 py-2 text-right font-mono text-xs font-medium text-mute">Variance</th>
-                <th class="py-2 pl-3 text-right font-mono text-xs font-medium text-mute">Variance %</th>
+                <th class="py-2 pr-3 text-left caps font-medium text-mute">{p.trueup.unit}</th>
+                <th class="px-3 py-2 text-right caps font-medium text-mute">My estimate</th>
+                <th class="px-3 py-2 text-right caps font-medium text-mute">At closing</th>
+                <th class="px-3 py-2 text-right caps font-medium text-mute">Variance</th>
+                <th class="py-2 pl-3 text-right caps font-medium text-mute">Variance %</th>
               </tr>
             </thead>
             <tbody>
@@ -92,11 +97,11 @@ const next = projects[(i + 1) % projects.length];
 
   <section class="mx-auto grid max-w-6xl gap-12 px-5 pb-16 sm:px-8 lg:grid-cols-5">
     <div class="lg:col-span-3">
-      <p class="font-mono text-sm text-accent">Findings</p>
+      <p class="caps text-accent">My findings</p>
       <ol class="mt-5 flex flex-col gap-6">
         {p.findings.map((f, n) => (
           <li class="flex gap-4">
-            <span class="font-mono text-sm text-gold">0{n + 1}</span>
+            <span class="caps text-gold">0{n + 1}</span>
             <p class="leading-relaxed">
               <strong class="font-semibold text-navy">{f.head}</strong> {f.body}
             </p>
@@ -105,13 +110,13 @@ const next = projects[(i + 1) % projects.length];
       </ol>
     </div>
     <div class="lg:col-span-2">
-      <p class="font-mono text-sm text-accent">How it was built</p>
+      <p class="caps text-accent">{p.builtHeading ?? 'How it was built'}</p>
       {p.steps ? (
         <>
         <ol class="mt-5 flex flex-col gap-4">
           {p.steps.map((s, n) => (
             <li class={`border-l-2 pl-4 text-sm leading-relaxed ${n === p.steps!.length - 1 ? 'border-navy' : 'border-tint'}`}>
-              <p class="font-semibold text-navy"><span class="font-mono text-gold">{n + 1}</span> · {s.title}</p>
+              <p class="font-semibold text-navy"><span class="caps text-gold">{n + 1}</span> · {s.title}</p>
               <p class="mt-1 text-ink/85">{s.detail}</p>
             </li>
           ))}
@@ -127,7 +132,7 @@ const next = projects[(i + 1) % projects.length];
       )}
       <div class="mt-6 flex flex-wrap gap-2">
         {p.tools.map((t) => (
-          <span class="rounded bg-tint px-2 py-1 font-mono text-xs text-navy">{t}</span>
+          <span class="rounded bg-tint px-2 py-1 caps text-navy">{t}</span>
         ))}
       </div>
     </div>
@@ -136,7 +141,7 @@ const next = projects[(i + 1) % projects.length];
   {p.discrepancies && (
     <section class="border-t border-navy/10 bg-white">
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <p class="font-mono text-sm text-accent">Discrepancies</p>
+        <p class="caps text-accent">Discrepancies</p>
         <h2 class="mt-3 font-display text-3xl font-semibold text-navy sm:text-4xl">{p.discrepancies.title}</h2>
         <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink/85">{p.discrepancies.intro}</p>
 
@@ -146,7 +151,7 @@ const next = projects[(i + 1) % projects.length];
               <thead class="bg-navy-deep text-tint">
                 <tr>
                   {p.discrepancies.table.head.map((h, n) => (
-                    <th class={`px-3 py-3 font-mono text-xs font-medium ${n >= 2 ? 'text-right' : ''}`}>{h}</th>
+                    <th class={`px-3 py-3 caps font-medium ${n >= 2 ? 'text-right' : ''}`}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -174,10 +179,18 @@ const next = projects[(i + 1) % projects.length];
         <figure class="mt-12">
           <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {p.discrepancies.witnesses.items.map((w, n) => (
-              <li class="rounded-lg border border-navy/10 p-5">
-                <p class="font-mono text-xs text-gold">Witness {n + 1}</p>
+              <li class="flex flex-col rounded-lg border border-navy/10 p-5">
+                <p class="caps text-gold">Witness {n + 1}</p>
                 <p class="mt-2 font-semibold leading-snug text-navy">{w.source}</p>
                 <p class="mt-2 text-sm leading-relaxed text-ink/85">{w.finding}</p>
+                {w.evidence && (
+                  <div class="mt-auto flex flex-col gap-1 pt-4">
+                    <a href={w.evidence} target="_blank" rel="noopener" class="caps text-accent underline-offset-4 hover:underline">{w.evidenceLabel ?? 'View the page (PDF)'} ↗</a>
+                    {w.link && (
+                      <a href={w.link.href} target="_blank" rel="noopener" class="caps text-accent underline-offset-4 hover:underline">{w.link.label} ↗</a>
+                    )}
+                  </div>
+                )}
               </li>
             ))}
           </ol>
@@ -199,13 +212,14 @@ const next = projects[(i + 1) % projects.length];
   <section class="border-t border-navy/10 bg-white">
     <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <p class="font-mono text-sm text-accent">The work</p>
+        <p class="caps text-accent">The work</p>
         {p.databook && (
-          <div class="inline-flex rounded-full border border-navy/20 p-1" role="tablist" aria-label="The work">
+          <div class="relative inline-flex rounded-full border border-navy/20 p-1" role="tablist" aria-label="The work">
+            <span data-work-pill aria-hidden="true" class="work-pill absolute rounded-full bg-navy"></span>
             <button type="button" role="tab" aria-selected="true" data-work-tab="dashboard"
-              class="work-tab whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-xs sm:px-4 sm:text-sm">Dashboard · {p.shots.length} pages</button>
+              class="work-tab relative z-10 whitespace-nowrap rounded-full px-3 py-1.5 caps sm:px-4">Dashboard · {p.shots.length} pages</button>
             <button type="button" role="tab" aria-selected="false" data-work-tab="databook"
-              class="work-tab whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-xs sm:px-4 sm:text-sm">Databook · 23 tabs</button>
+              class="work-tab relative z-10 whitespace-nowrap rounded-full px-3 py-1.5 caps sm:px-4">Databook · 23 tabs</button>
           </div>
         )}
       </div>
@@ -238,12 +252,12 @@ const next = projects[(i + 1) % projects.length];
   {p.sources && (
     <section class="border-t border-navy/10">
       <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <p class="font-mono text-sm text-accent">Sources</p>
+        <p class="caps text-accent">Sources</p>
         <h2 class="mt-3 font-display text-3xl font-semibold text-navy">Every document I checked against</h2>
         <div class="mt-10 flex flex-col gap-12">
           {p.sources.map((g) => (
             <div>
-              <h3 class="font-mono text-xs uppercase tracking-wider text-mute">{g.group}</h3>
+              <h3 class="caps text-mute">{g.group}</h3>
               <ol class="mt-4 flex flex-col gap-5">
                 {g.items.map((s) => (
                   <li class="border-l-2 border-tint pl-4">
@@ -252,7 +266,7 @@ const next = projects[(i + 1) % projects.length];
                     {s.links && (
                       <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                         {s.links.map((l) => (
-                          <a href={l.href} target="_blank" rel="noopener" class="font-mono text-xs text-accent underline-offset-4 hover:underline">{l.label} ↗</a>
+                          <a href={l.href} target="_blank" rel="noopener" class="caps text-accent underline-offset-4 hover:underline">{l.label} ↗</a>
                         ))}
                       </p>
                     )}
@@ -268,23 +282,38 @@ const next = projects[(i + 1) % projects.length];
 
   <section class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
     <a href={`/projects/${next.slug}/`} class="group block">
-      <p class="font-mono text-sm text-mute">Next</p>
+      <p class="caps text-mute">Next</p>
       <p class="mt-2 font-display text-2xl font-semibold text-navy group-hover:text-accent">{next.title} →</p>
     </a>
   </section>
 </Base>
 
 <style>
-  .work-tab { color: var(--color-navy); }
-  .work-tab[aria-selected='true'] { background: var(--color-navy); color: #fff; }
+  .work-tab { color: var(--color-navy); transition: color 200ms ease-out; }
+  .work-tab[aria-selected='true'] { color: #fff; }
   .work-tab:not([aria-selected='true']):hover { background: var(--color-tint); }
+  .work-pill { top: 0.25rem; bottom: 0.25rem; left: 0.25rem; width: 0; }
+  .work-pill.animate { transition: left 200ms ease-out, width 200ms ease-out; }
 </style>
 
 <script>
   const tabs = document.querySelectorAll<HTMLButtonElement>('[data-work-tab]');
+  const pill = document.querySelector<HTMLElement>('[data-work-pill]');
+  const placePill = () => {
+    const active = [...tabs].find((t) => t.getAttribute('aria-selected') === 'true');
+    if (!pill || !active) return;
+    pill.style.left = `${active.offsetLeft}px`;
+    pill.style.width = `${active.offsetWidth}px`;
+  };
+  placePill();
+  document.fonts?.ready.then(placePill);
+  window.addEventListener('resize', placePill);
+  void pill?.offsetWidth;
+  pill?.classList.add('animate');
   tabs.forEach((tab) =>
     tab.addEventListener('click', () => {
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      placePill();
       document.querySelectorAll<HTMLElement>('[data-work-panel]').forEach((panel) => {
         panel.hidden = panel.dataset.workPanel !== tab.dataset.workTab;
       });

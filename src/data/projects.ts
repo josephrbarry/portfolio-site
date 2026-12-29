@@ -8,13 +8,16 @@ export interface Project {
   title: string;
   kicker: string;
   card: string;
+  story?: { lead: string; body: string };
   question: string;
+  verdictOnCard?: boolean;
   verdict: string;
   stats: { value: string; label: string }[];
   findings: { head: string; body: string }[];
   built?: string[];
   steps?: { title: string; detail: string }[];
   stepsNote?: string;
+  builtHeading?: string;
   trueup?: TrueUp;
   tools: string[];
   cover: string;
@@ -44,7 +47,7 @@ export interface Discrepancies {
     rows: string[][];
     foot: string[];
   };
-  witnesses: { caption: string; items: { source: string; finding: string }[] };
+  witnesses: { caption: string; items: { source: string; finding: string; evidence?: string; evidenceLabel?: string; link?: { label: string; href: string } }[] };
   items: { head: string; body: string }[];
 }
 
@@ -53,10 +56,15 @@ export const projects: Project[] = [
     slug: 'paramount-wbd',
     title: 'Paramount–Warner Bros. Discovery merger',
     kicker: 'Buy-side M&A analysis · 2026',
-    card: 'Paramount is paying $31.00 a share, 147% above WBD’s unaffected price. I assessed the deal from the buyer’s side: price, earnings quality, leverage, goodwill and the cable networks.',
+    story: {
+      lead: 'This project came from an idea: how could I use AI not just to build an analysis, but to predict what a closing statement would look like in the world of mergers and acquisitions?',
+      body: 'I tested it on Paramount Skydance’s acquisition of Warner Bros. Discovery. Claude, an AI model, was my analyst and developer. I set the rules and made the judgment calls. Using only public SEC filings, my AI tool wrote Python to pull 15 filings and their XBRL data from EDGAR. It then built an Alteryx workflow, which I ran in Alteryx Designer, to standardize 436 line items for both companies and reconcile them in 60 checks. From that data it generated an Excel databook of 23 tabs and a nine-page Power BI dashboard. I decided what the model should assume, such as the closing date and the debt basis, and had four independent AI audits check the numbers. When the deal closed on October 6, 2026, I had it build a second Alteryx workflow that tied my estimates to 7 closing filings across 195 more checks, and 9 of my 10 key estimates came within 5%.',
+    },
+    card: 'Paramount paid $31.00 a share, 147% above WBD’s unaffected price. Before the deal closed, I estimated it from the buyer’s side: price, earnings quality, leverage, goodwill and the cable networks. 9 of my 10 key estimates came within 5% of the closing filings.',
+    verdictOnCard: false,
     question:
-      'Paramount Skydance agreed to buy all of Warner Bros. Discovery for $31.00 a share in cash, about $110 billion including debt, after a bidding contest with Netflix. Was it worth it, and what should the board do now?',
-    verdict: 'Below is my complete report: every key estimate from my model, built from SEC filings before the deal closed, set against Paramount’s closing filings.',
+      'This is my buy-side analysis of Paramount Skydance’s $110 billion acquisition of Warner Bros. Discovery. Before the deal closed, I built a full estimate of how it would finalize, working only from 15 SEC filings: what Paramount was really paying, what it was buying, how much debt it would carry, and how the purchase price would land on its balance sheet.',
+    verdict: 'This is my complete report: every key estimate from my model, built from SEC filings before the deal closed, set against Paramount’s closing filings.',
     stats: [
       { value: '$113.9bn', label: 'Enterprise value at assumed closing' },
       { value: '6.4x', label: 'Net leverage before synergies (5.5x covenant)' },
@@ -107,6 +115,7 @@ export const projects: Project[] = [
       { title: 'True-up at closing', detail: 'After the deal closed on 6-Oct-26, a second Alteryx workflow (195 checks, all passing) trued the model up to the closing filings and fed the Post_Close tab and four post-closing databook tabs. Results above.' },
     ],
     stepsNote: '316 of 316 checks pass across Alteryx and the databook.',
+    builtHeading: 'How I built this model',
     tools: ['Alteryx', 'Excel', 'Power BI', 'Python', 'SEC EDGAR'],
     cover: '/projects/paramount/page1.png',
     shots: [
@@ -205,10 +214,10 @@ export const projects: Project[] = [
         caption:
           'To find where the errors came from, I compared four printings of the same table, cell by cell.',
         items: [
-          { source: 'Childs & Swaine pamphlet, 1792', finding: 'Printed the year the statement was issued. Every figure is correct, checked against the original page (Evans 24926, p. 15).' },
-          { source: 'Seybert, Statistical Annals, 1818', finding: 'Nearly correct: Virginia $60 low, Connecticut marked (d) for (a), and “received” for “revived” in a note.' },
-          { source: 'American State Papers: Finance, 1832', finding: 'North Carolina $500,000 low, Massachusetts $30,000 low, Maryland $30 low, and the subscribed column headed “Amount unsubscribed.”' },
-          { source: 'Founders Online (National Archives)', finding: 'Reproduces the 1966 Papers of Alexander Hamilton, transcribed from a manuscript: same three errors, header corrected. The version most people read today.' },
+          { source: 'Childs & Swaine pamphlet, 1792', finding: 'Printed the year the statement was issued. Every figure is correct, checked against the original page (Evans 24926, p. 15).', evidence: '/projects/hamilton/evidence/childs-swaine-1792-p15.pdf' },
+          { source: 'Seybert, Statistical Annals, 1818', finding: 'Nearly correct: Virginia $60 low, Connecticut marked (d) for (a), and “received” for “revived” in a note.', evidence: '/projects/hamilton/evidence/seybert-1818-p726.pdf' },
+          { source: 'American State Papers: Finance, 1832', finding: 'North Carolina $500,000 low, Massachusetts $30,000 low, Maryland $30 low, and the subscribed column headed “Amount unsubscribed.”', evidence: '/projects/hamilton/evidence/american-state-papers-1832-pp150-151.pdf' },
+          { source: 'Founders Online (National Archives)', finding: 'Reproduces the 1966 Papers of Alexander Hamilton, transcribed from a manuscript: same three errors, header corrected. The version most people read today.', evidence: '/projects/hamilton/evidence/syrett-1966-pp555-556.pdf', evidenceLabel: 'View Syrett pp. 555–556 (PDF)', link: { label: 'Founders Online', href: 'https://founders.archives.gov/documents/Hamilton/01-10-02-0124-0005' } },
         ],
       },
       items: [
