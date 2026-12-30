@@ -12,5 +12,5 @@ export const site = {
   // Add the LinkedIn URL here when ready; the Contact section shows it automatically.
   linkedin: '',
   description:
-    'Financial analysis by Joseph Ryan Barry: an M&A assessment of Paramount–WBD and a reconciliation of Hamilton’s 1790 debt assumption.',
+    'Financial analysis by Joseph Ryan Barry: an M&A assessment of Paramount–WBD, a reconciliation of Hamilton’s 1790 debt assumption and a ten-year benchmark of six automakers.',
 };

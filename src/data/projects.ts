@@ -338,4 +338,63 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'automakers',
+    title: 'Automaker peer benchmarking',
+    kicker: 'Peer benchmarking · 2016–2025',
+    card: 'I compared GM, Ford, Stellantis, Tesla, Toyota and Honda over ten years, using only their SEC filings. Margins fell at all six after 2021. I wanted to know what squeezed them, and who held up best.',
+    question:
+      'All six automakers hit their best operating margin of the decade between 2021 and 2023. By 2025 every one of them had fallen, and three had operating losses. I used ten years of annual reports to find out why, who defended their margins best, and how the six compare on growth, returns, investment, efficiency, financial strength and payouts to shareholders.',
+    verdict: 'Toyota held up best, but not by as much as the headline numbers suggest.',
+    stats: [
+      { value: '6 of 6', label: 'Automakers whose operating margin fell from 2021 to 2025' },
+      { value: '7.4%', label: 'Toyota’s 2025 operating margin, the highest of the six' },
+      { value: '−17.1%', label: 'Stellantis’s 2025 operating margin, down from 11.8% in 2023' },
+      { value: '60', label: 'Annual reports used, all from the SEC' },
+    ],
+    findings: [
+      {
+        head: 'Margins fell at all six.',
+        body: 'In 2025 Toyota earned an operating margin of 7.4%, Tesla 4.6% and GM 1.6%. Honda (−1.9%), Ford (−4.9%) and Stellantis (−17.1%) had operating losses. In 2021 all six made an operating profit.',
+      },
+      {
+        head: 'EV write-offs did much of the damage.',
+        body: 'GM, Ford, Honda and Stellantis booked large EV and product-plan write-offs in 2025. Without them, GM’s margin would be 5.8%, Honda’s 4.8%, Ford’s 0.8% and Stellantis’s −5.6%. The write-offs explain all of Honda’s gross margin fall since 2021, about half of GM’s and Ford’s, and under a third of Stellantis’s. Tariffs also cost GM, Ford and Toyota 1.6% to 2.7% of 2025 revenue.',
+      },
+      {
+        head: 'Toyota held up best, with two caveats.',
+        body: 'It had the highest 2025 margin and the smallest reported fall since 2021, 2.1 points. But without the EV write-offs, Honda fell 1.2 points and GM 1.5. The weak yen helped too: by Toyota’s own estimates, currency added ¥2.4 trillion to operating income over 2022–25, against the ¥3.8 trillion it earned in 2025.',
+      },
+      {
+        head: 'Fewer vehicles, more revenue on each one.',
+        body: 'GM, Ford and Honda each sold over a quarter fewer vehicles in 2025 than in 2016. Revenue per vehicle rose 64%, 86% and 34% in dollars. GM’s figures leave out Opel, which it sold in 2017.',
+      },
+      {
+        head: 'Toyota ranks first on the scorecard.',
+        body: 'On eight metrics averaged over 2023–25, Toyota is first, then Honda, Tesla, GM, Ford and Stellantis. I tested five other versions of the ranking. Toyota led four of them, and Tesla led the 2021–25 average. The order below first place moves with the years chosen.',
+      },
+    ],
+    steps: [
+      { title: 'Python + SEC EDGAR', detail: 'Pulled 60 annual reports (10-K and 20-F) and took the numbers from two places: the SEC’s XBRL data, and the filing text, where Claude, an AI model, recorded each value with its page and label.' },
+      { title: 'Alteryx', detail: 'One workflow, which I ran in Alteryx Designer, standardizes 1,577 values, calculates every metric and runs the checks.' },
+      { title: 'Excel workbook', detail: '17 tabs and 2,618 formulas: a summary, a scorecard, a tab for each question, the checks, and a link to every filing.' },
+      { title: 'Review', detail: 'I had a separate AI review challenge the first version. It found real errors. Stellantis’s debt included its finance arm, and Tesla’s cash left out $27.5bn of short-term investments. Both are fixed.' },
+    ],
+    stepsNote: '824 of the 1,577 values were read both ways, and all 824 agree. The rest trace to a filing but have one read.',
+    tools: ['Alteryx', 'Excel', 'Python', 'SEC EDGAR'],
+    cover: '/projects/automakers/card.png',
+    shots: [
+      { src: '/projects/automakers/summary.png', caption: 'Summary: headline metrics and an answer to each research question' },
+      { src: '/projects/automakers/scorecard.png', caption: 'Scorecard: eight metrics, and how the ranking holds up under five alternatives' },
+      { src: '/projects/automakers/margins.png', caption: 'Margins: operating, gross and net margin, and operating income per vehicle, 2016–2025' },
+      { src: '/projects/automakers/drivers.png', caption: 'What squeezed margins: write-offs, tariffs, currency, and Honda’s cars on their own' },
+      { src: '/projects/automakers/growth.png', caption: 'Growth: revenue, vehicles sold and revenue per vehicle' },
+      { src: '/projects/automakers/returns.png', caption: 'Returns: return on invested capital and return on equity' },
+      { src: '/projects/automakers/strength.png', caption: 'Financial strength: free cash flow and net cash, without the finance arms' },
+      { src: '/projects/automakers/capital.png', caption: 'Capital allocation: dividends, buybacks and payout ratios' },
+      { src: '/projects/automakers/checks.png', caption: 'Checks: every validation result and every documented gap' },
+    ],
+    download: { href: '/projects/automakers/Automaker_Peer_Benchmarking.xlsx', label: 'Download the workbook (Excel)' },
+    note: 'SEC filings only. 35 values the companies don’t disclose are listed with reasons in the workbook, including the split of Honda’s finance arm. Each company defines its own write-offs, so the figures without them show scale and aren’t strictly comparable.',
+  },
 ];
